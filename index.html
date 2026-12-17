@@ -4,32 +4,113 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>克己复礼 · ljs.loc.cc</title>
-<meta name="description" content="克己复礼为仁。非礼勿视，非礼勿听，非礼勿言，非礼勿动。">
+<meta name="description" content="克己复礼为仁。非礼勿视，非礼勿听，非礼勿言，非礼勿动。每日一条原文、一练、一省。">
 <style>
-  :root{color-scheme:light dark}
+  :root{color-scheme:light dark;--paper:#f7f3ea;--ink:#26221c;--seal:#a33b2e;--line:rgba(38,34,28,.16)}
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:grid;place-items:center;padding:32px 20px;
-    font-family:"Songti SC","STSong","Noto Serif SC",serif;
-    background:#f7f3ea;color:#26221c}
-  main{max-width:640px;text-align:center}
-  .seal{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:28px;
-    border:2px solid #a33b2e;color:#a33b2e;border-radius:8px;font-size:28px;line-height:1}
-  h1{font-size:clamp(40px,9vw,68px);letter-spacing:.18em;margin:0 0 20px;font-weight:600}
-  .quote{font-size:clamp(18px,4vw,23px);line-height:2;margin:0}
-  .note{margin-top:34px;font-size:15px;line-height:1.9;opacity:.72;
+  body{margin:0;min-height:100vh;padding:48px 20px 40px;display:flex;justify-content:center;
+    font-family:"Songti SC","STSong","Noto Serif SC",serif;background:var(--paper);color:var(--ink)}
+  main{width:min(680px,100%)}
+  header{text-align:center;margin-bottom:36px}
+  .seal{display:inline-grid;place-items:center;width:56px;height:56px;margin-bottom:24px;
+    border:2px solid var(--seal);color:var(--seal);border-radius:8px;font-size:28px}
+  h1{font-size:clamp(38px,8vw,60px);letter-spacing:.18em;margin:0 0 14px;font-weight:600}
+  .quote{font-size:clamp(17px,3.6vw,21px);line-height:1.9;margin:0}
+  .date{margin-top:18px;font-size:13px;letter-spacing:.14em;opacity:.6;
     font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-  footer{margin-top:48px;font-size:13px;letter-spacing:.12em;opacity:.5;
+  section{border-top:1px solid var(--line);padding:28px 4px 6px}
+  .kicker{font-size:13px;letter-spacing:.22em;color:var(--seal);margin:0 0 10px;
     font-family:-apple-system,"PingFang SC",sans-serif}
-  @media (prefers-color-scheme:dark){body{background:#171512;color:#ece5d8}}
+  h2{font-size:26px;margin:0 0 16px;font-weight:600;letter-spacing:.06em}
+  .source{font-size:17px;line-height:2;margin:0 0 18px}
+  .row{margin:0 0 16px;font-size:16px;line-height:1.9}
+  .row b{color:var(--seal);font-weight:600}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:30px 0 8px}
+  nav button{appearance:none;border:1px solid var(--line);background:transparent;color:inherit;
+    border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;
+    font-family:-apple-system,"PingFang SC",sans-serif}
+  nav button[aria-current="true"]{border-color:var(--seal);color:var(--seal)}
+  footer{margin-top:36px;text-align:center;font-size:13px;letter-spacing:.12em;opacity:.5;
+    font-family:-apple-system,"PingFang SC",sans-serif}
+  @media (prefers-color-scheme:dark){
+    :root{--paper:#171512;--ink:#ece5d8;--line:rgba(236,229,216,.18)}
+  }
 </style>
 </head>
 <body>
 <main>
-  <div class="seal" aria-hidden="true">礼</div>
-  <h1>克己复礼</h1>
-  <p class="quote">克己复礼为仁。<br>非礼勿视，非礼勿听，<br>非礼勿言，非礼勿动。</p>
-  <p class="note">管住欲望与情绪，让视听言动回到分寸之内。<br>为仁由己，而由人乎哉。</p>
-  <footer>ljs.loc.cc · 《论语·颜渊》</footer>
+  <header>
+    <div class="seal" aria-hidden="true">礼</div>
+    <h1>克己复礼</h1>
+    <p class="quote">克己复礼为仁。非礼勿视，非礼勿听，非礼勿言，非礼勿动。</p>
+    <p class="date" id="date"></p>
+  </header>
+
+  <section aria-live="polite">
+    <p class="kicker" id="kicker"></p>
+    <h2 id="title"></h2>
+    <p class="source" id="source"></p>
+    <p class="row"><b>一句解　</b><span id="gloss"></span></p>
+    <p class="row"><b>当天一练　</b><span id="practice"></span></p>
+    <p class="row"><b>睡前一省　</b><span id="reflect"></span></p>
+  </section>
+
+  <nav id="days" aria-label="七日"></nav>
+  <footer>ljs.loc.cc · 每日一条，七日一轮</footer>
 </main>
+<script>
+const DAYS=[
+ {t:"立规矩",s:"《论语·颜渊》颜渊问仁。子曰：“克己复礼为仁。一日克己复礼，天下归仁焉。为仁由己，而由人乎哉？”颜渊曰：“请问其目。”子曰：“非礼勿视，非礼勿听，非礼勿言，非礼勿动。”",
+  g:"仁不是感觉，是把视听言动收回分寸之内，且只能靠自己。",
+  p:"给自己定一条本周的“非礼勿言”——例如不在情绪上头时评价人。写下来，贴在手机备忘录第一行。",
+  r:"今天哪一次，我的话先于分寸出口？"},
+ {t:"三省",s:"《论语·学而》曾子曰：“吾日三省吾身：为人谋而不忠乎？与朋友交而不信乎？传不习乎？”",
+  g:"反省不是自责，是逐项核对：尽心了没有，守信了没有，学了练了没有。",
+  p:"睡前按这三项各写一句实话，不写感想，只写事实。",
+  r:"三项里哪一项，我连续多日在回避？"},
+ {t:"见贤思齐",s:"《论语·里仁》子曰：“见贤思齐焉，见不贤而内自省也。”",
+  g:"看见别人好，想的是我差在哪；看见别人差，想的是我有没有同样的毛病。不拿人当谈资。",
+  p:"今天不议论任何不在场的人。想议论时，改成写下自己可改的一点。",
+  r:"今天我羡慕或轻视的人身上，照出了我什么？"},
+ {t:"厚己薄人",s:"《论语·卫灵公》子曰：“躬自厚而薄责于人，则远怨矣。”",
+  g:"对自己要求严，对别人责备轻，怨恨自然远。涵养大半是这个顺序不颠倒。",
+  p:"遇到一件不顺的事，先写自己可控的三成，再谈别人的七成。",
+  r:"今天我把哪件事的责任，全推给了别人？"},
+ {t:"推己及人",s:"《论语·卫灵公》子贡问曰：“有一言而可以终身行之者乎？”子曰：“其恕乎！己所不欲，勿施于人。”",
+  g:"恕不是宽容大度，是不把自己讨厌的对待，转手施加给别人。",
+  p:"发一条消息、提一个要求之前，先站在对方位置读一遍。",
+  r:"今天我对谁，做了我自己最反感的那种事？"},
+ {t:"言行相顾",s:"《论语·宪问》子曰：“君子耻其言而过其行。”",
+  g:"说得超过做到的，是耻。慎言不是少说话，是不预支信用。",
+  p:"今天答应的事，全部当场记下并给出时间；做不到的，当场说做不到。",
+  r:"我最近许下的哪句话，其实没有打算兑现？"},
+ {t:"慎独",s:"《大学》所谓诚其意者，毋自欺也，如恶恶臭，如好好色，此之谓自谦。故君子必慎其独也。",
+  g:"没人看的时候也不自欺，是克己的验收标准。人前有礼不难，独处不放纵才难。",
+  p:"独处时完成一件拖延已久、无人监督的小事，不发动态、不告诉任何人。",
+  r:"这一周，我在人前和独处时，是同一个人吗？"}
+];
+const now=new Date();
+const start=new Date(now.getFullYear(),0,0);
+const dayOfYear=Math.floor((now-start)/864e5);
+let cur=(dayOfYear-1)%7;
+document.getElementById("date").textContent=
+  now.getFullYear()+" 年 "+(now.getMonth()+1)+" 月 "+now.getDate()+" 日 · 今日第 "+(cur+1)+" 条";
+const nav=document.getElementById("days");
+function show(i){
+  cur=i;const d=DAYS[i];
+  document.getElementById("kicker").textContent="第 "+(i+1)+" 天";
+  document.getElementById("title").textContent=d.t;
+  document.getElementById("source").textContent=d.s;
+  document.getElementById("gloss").textContent=d.g;
+  document.getElementById("practice").textContent=d.p;
+  document.getElementById("reflect").textContent=d.r;
+  [...nav.children].forEach((b,j)=>b.setAttribute("aria-current",j===i?"true":"false"));
+}
+DAYS.forEach((d,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=d.t;b.onclick=()=>show(i);nav.appendChild(b);
+});
+show(cur);
+</script>
 </body>
 </html>
