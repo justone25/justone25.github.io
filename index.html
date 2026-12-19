@@ -27,13 +27,14 @@
   .row b{color:var(--seal);font-weight:600}
   nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:30px 0 8px}
   nav button{appearance:none;border:1px solid var(--line);background:transparent;color:inherit;
-    border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;
+    border-radius:999px;padding:7px 14px;min-height:44px;font-size:14px;cursor:pointer;
     font-family:-apple-system,"PingFang SC",sans-serif}
   nav button[aria-current="true"]{border-color:var(--seal);color:var(--seal)}
+  nav button:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
   footer{margin-top:36px;text-align:center;font-size:13px;letter-spacing:.12em;opacity:.5;
     font-family:-apple-system,"PingFang SC",sans-serif}
   @media (prefers-color-scheme:dark){
-    :root{--paper:#171512;--ink:#ece5d8;--line:rgba(236,229,216,.18)}
+    :root{--paper:#171512;--ink:#ece5d8;--seal:#d96a5a;--line:rgba(236,229,216,.18)}
   }
 </style>
 </head>
